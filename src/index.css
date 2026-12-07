@@ -2,5 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Smooth scroll and base tweaks */
-html { scroll-behavior: smooth; }
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background-color: rgba(27, 94, 74, 0.18);
+  }
+
+  .dark ::selection {
+    background-color: rgba(82, 183, 136, 0.24);
+  }
+}
+
+/* Subtle paper-grid rule for hero background — restrained and architectural */
+.bg-editorial-grid {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.035) 1px, transparent 1px);
+}
+
+.dark .bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(242, 241, 236, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 241, 236, 0.035) 1px, transparent 1px);
+}
