@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.vite/
+
+# Logs & env
+*.log
+.env
+.env.local
+.DS_Store
