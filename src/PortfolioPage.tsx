@@ -45,6 +45,18 @@ const EXPERIENCE = [
   { date: "High school", role: "Founder & President", org: "Ernest Manning STEM Council" },
 ]
 
+const COMPLETED_COURSES = [
+  { term: "Winter 2026", code: "MATH 211", title: "Linear Methods I", note: "100%" },
+  { term: "Winter 2026", code: "CHEM 203", title: "General Chemistry: Change & Equilibrium" },
+  { term: "Winter 2026", code: "BIOL 213", title: "Ecology, Evolution, and Biosphere" },
+  { term: "Winter 2026", code: "CPSC 217", title: "Intro to Computer Science for Multidisciplinary Studies I" },
+  { term: "Winter 2026", code: "RELS 200", title: "Religious Myths & Worldviews" },
+  { term: "Fall 2025", code: "MATH 265", title: "University Calculus I" },
+  { term: "Fall 2025", code: "CHEM 201", title: "General Chemistry: Structure & Bonding" },
+  { term: "Fall 2025", code: "BIOL 211", title: "Biomolecules & Cellular Systems" },
+  { term: "Fall 2025", code: "SOCI 201", title: "Introduction to Sociology" },
+]
+
 export default function PortfolioPage() {
   const [dark, setDark] = useState(true)
   const [copied, setCopied] = useState(false)
@@ -221,12 +233,39 @@ export default function PortfolioPage() {
           </h2>
           <p className="text-zinc-600 dark:text-zinc-400">
             <span className="text-zinc-900 dark:text-zinc-200">Coursework:</span>{" "}
-            BIOL 311 (Genetics), BIOL 371 (Comparative Biology), CHEM 351 (Organic Chemistry I).
+            BIOL 311 (Genetics), BIOL 371 (Comparative Biology), CHEM 351 (Organic Chemistry I), RELS 203 (Asian Religions).
           </p>
           <p className="text-zinc-600 dark:text-zinc-400">
             <span className="text-zinc-900 dark:text-zinc-200">Stack:</span>{" "}
             TypeScript, JavaScript, Python, React, Next.js, Node.js, Tailwind CSS, MongoDB, Docker.
           </p>
+
+          <details className="group pt-2">
+            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-xs text-zinc-400 transition-colors hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-300">
+              <span className="inline-block text-[10px] transition-transform group-open:rotate-90">▸</span>
+              <span>completed courses</span>
+            </summary>
+            <ul className="mt-3 space-y-2 text-sm">
+              {COMPLETED_COURSES.map((c) => (
+                <li
+                  key={c.code}
+                  className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-6"
+                >
+                  <span className="w-24 shrink-0 text-xs tabular-nums text-zinc-400 dark:text-zinc-500">
+                    {c.code}
+                  </span>
+                  <span className="text-zinc-700 dark:text-zinc-300">
+                    {c.title}
+                    {c.note && (
+                      <span className="ml-2 text-xs text-zinc-400 dark:text-zinc-500">
+                        ({c.note})
+                      </span>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </details>
         </section>
 
         {/* Links */}
