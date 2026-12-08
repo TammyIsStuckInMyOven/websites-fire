@@ -2,6 +2,27 @@ import { useEffect, useState } from "react"
 
 const PROJECTS = [
   {
+    name: "drivebox",
+    description: "Zero-compression private file host backed by Google Drive (5 TB) with KV short links, Discord embeds, expiring links, and per-user access keys.",
+    meta: "Cloudflare Workers · KV · Drive API",
+    url: "https://drivebox.idwhatname.workers.dev",
+  },
+  {
+    name: "sudo-proxy",
+    description: "Multi-platform CORS reverse proxy with header rewriting and optional Turnstile auth.",
+    meta: "TypeScript · Nitro · H3",
+    url: "https://github.com/TammyIsStuckInMyOven/sudo-proxy",
+  },
+  {
+    name: "websites-fire",
+    description: "Source code for this personal site.",
+    meta: "React · TypeScript · Vite",
+    url: "https://github.com/TammyIsStuckInMyOven/websites-fire",
+  },
+]
+
+const SIDE_PROJECTS = [
+  {
     name: "Discord-Bot-main",
     description: "Auto-sharded Discord.js v14 server bot with MongoDB and 30+ moderation, music, and utility modules.",
     meta: "Node.js · Discord.js · MongoDB",
@@ -137,6 +158,37 @@ export default function PortfolioPage() {
               </li>
             ))}
           </ul>
+
+          <details className="group mt-5">
+            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-xs text-zinc-400 transition-colors hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-300">
+              <span className="inline-block text-[10px] transition-transform group-open:rotate-90">▸</span>
+              <span>side projects for fun</span>
+            </summary>
+            <ul className="mt-3 space-y-4">
+              {SIDE_PROJECTS.map((project) => (
+                <li key={project.name}>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group/item block -mx-3 rounded-lg px-3 py-2 transition-colors hover:bg-zinc-100/80 dark:hover:bg-zinc-900/80"
+                  >
+                    <div className="flex items-baseline justify-between gap-4">
+                      <span className="text-sm font-medium text-zinc-900 group-hover/item:underline group-hover/item:underline-offset-4 dark:text-zinc-100">
+                        {project.name}
+                      </span>
+                      <span className="shrink-0 text-xs text-zinc-400 dark:text-zinc-500">
+                        {project.meta}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+                      {project.description}
+                    </p>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
         </section>
 
         {/* Experience */}
