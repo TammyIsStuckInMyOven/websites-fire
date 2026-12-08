@@ -5,7 +5,7 @@ const PROJECTS = [
     name: "drivebox",
     description: "Zero-compression private file host backed by Google Drive (5 TB) with KV short links, Discord embeds, expiring links, and per-user access keys.",
     meta: "Cloudflare Workers · KV · Drive API",
-    url: "https://github.com/TammyIsStuckInMyOven/drivebox",
+    url: "https://drivebox.idwhatname.workers.dev",
   },
   {
     name: "sudo-proxy",
@@ -92,9 +92,8 @@ export default function PortfolioPage() {
           <div className="flex items-center gap-4">
             {!imgError ? (
               <img
-                src="https://i.imgur.com/uNks6y0.png"
+                src="/avatar.jpg"
                 alt="Abdullah Al Zubaidi"
-                referrerPolicy="no-referrer"
                 onError={() => setImgError(true)}
                 className="h-14 w-14 rounded-full object-cover ring-1 ring-zinc-200 dark:ring-zinc-800"
               />
