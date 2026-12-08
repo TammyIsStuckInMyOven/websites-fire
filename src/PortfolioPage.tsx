@@ -2,18 +2,6 @@ import { useEffect, useState } from "react"
 
 const PROJECTS = [
   {
-    name: "drivebox",
-    description: "Zero-compression private file host backed by Google Drive (5 TB) with KV short links, Discord embeds, expiring links, and per-user access keys.",
-    meta: "Cloudflare Workers · KV · Drive API",
-    url: "https://drivebox.idwhatname.workers.dev",
-  },
-  {
-    name: "sudo-proxy",
-    description: "Multi-platform CORS reverse proxy with header rewriting and optional Turnstile auth.",
-    meta: "TypeScript · Nitro · H3",
-    url: "https://github.com/TammyIsStuckInMyOven/sudo-proxy",
-  },
-  {
     name: "Discord-Bot-main",
     description: "Auto-sharded Discord.js v14 server bot with MongoDB and 30+ moderation, music, and utility modules.",
     meta: "Node.js · Discord.js · MongoDB",
@@ -24,12 +12,6 @@ const PROJECTS = [
     description: "Curated sprite library of 1,385 Realm of the Mad God character skins in PNG format.",
     meta: "1,385 PNGs · Static Web",
     url: "https://github.com/TammyIsStuckInMyOven/rotmgskinslib",
-  },
-  {
-    name: "websites-fire",
-    description: "Source code for this personal site.",
-    meta: "React · TypeScript · Vite",
-    url: "https://github.com/TammyIsStuckInMyOven/websites-fire",
   },
 ]
 

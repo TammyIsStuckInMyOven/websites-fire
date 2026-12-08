@@ -2,7 +2,7 @@
 
 A clean, responsive personal portfolio website built for **Abdullah Al Zubaidi** using React, TypeScript, Vite, and Tailwind CSS.
 
-**Live Site:** [abdullahalzubaidi.vercel.app](https://abdullahalzubaidi.vercel.app)
+**Live Site:** [abdullah.idwhatname.workers.dev](https://abdullah.idwhatname.workers.dev)
 
 ---
 
