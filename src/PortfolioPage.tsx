@@ -2,6 +2,12 @@ import { useEffect, useState } from "react"
 
 const PROJECTS = [
   {
+    name: "drivebox",
+    description: "Zero-compression private file host backed by Google Drive (5 TB) with KV short links, Discord embeds, expiring links, and per-user access keys.",
+    meta: "Cloudflare Workers · KV · Drive API",
+    url: "https://github.com/TammyIsStuckInMyOven/drivebox",
+  },
+  {
     name: "sudo-proxy",
     description: "Multi-platform CORS reverse proxy with header rewriting and optional Turnstile auth.",
     meta: "TypeScript · Nitro · H3",
