@@ -146,9 +146,9 @@ export default function PortfolioPage() {
           <h2 className="text-xs font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
             Projects
           </h2>
-          <ul className="mt-4 space-y-5">
+          <ul className="focus-list mt-4 space-y-5">
             {PROJECTS.map((project) => (
-              <li key={project.name}>
+              <li key={project.name} className="focus-item">
                 <a
                   href={project.url}
                   target="_blank"
@@ -176,9 +176,9 @@ export default function PortfolioPage() {
               <span className="inline-block text-[10px] transition-transform group-open:rotate-90">▸</span>
               <span>side projects for fun</span>
             </summary>
-            <ul className="mt-3 space-y-4">
+            <ul className="focus-list mt-3 space-y-4">
               {SIDE_PROJECTS.map((project) => (
-                <li key={project.name}>
+                <li key={project.name} className="focus-item">
                   <a
                     href={project.url}
                     target="_blank"
@@ -208,11 +208,11 @@ export default function PortfolioPage() {
           <h2 className="text-xs font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
             Experience
           </h2>
-          <ul className="mt-4 space-y-3 text-sm">
+          <ul className="focus-list mt-4 space-y-3 text-sm">
             {EXPERIENCE.map((item) => (
               <li
                 key={`${item.org}-${item.role}`}
-                className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-6"
+                className="focus-item flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-6"
               >
                 <span className="w-28 shrink-0 text-xs tabular-nums text-zinc-400 dark:text-zinc-500">
                   {item.date}
@@ -245,11 +245,11 @@ export default function PortfolioPage() {
               <span className="inline-block text-[10px] transition-transform group-open:rotate-90">▸</span>
               <span>completed courses</span>
             </summary>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="focus-list mt-3 space-y-2 text-sm">
               {COMPLETED_COURSES.map((c) => (
                 <li
                   key={c.code}
-                  className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-6"
+                  className="focus-item flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-6"
                 >
                   <span className="w-24 shrink-0 text-xs tabular-nums text-zinc-400 dark:text-zinc-500">
                     {c.code}

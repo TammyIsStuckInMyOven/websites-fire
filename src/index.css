@@ -5,3 +5,15 @@
 html {
   scroll-behavior: smooth;
 }
+
+@media (hover: hover) {
+  .focus-list:hover > .focus-item {
+    opacity: 0.38;
+  }
+  .focus-list > .focus-item {
+    transition: opacity 180ms ease;
+  }
+  .focus-list > .focus-item:hover {
+    opacity: 1;
+  }
+}
