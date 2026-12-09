@@ -118,6 +118,12 @@ export default function PortfolioPage() {
               </div>
             )}
             <div>
+              <div
+                aria-hidden="true"
+                className="mb-0.5 select-none font-mono text-[10px] leading-none tracking-widest text-zinc-400 opacity-75 dark:text-zinc-500"
+              >
+                ^&nbsp;&nbsp;^
+              </div>
               <h1 className="text-lg font-medium tracking-tight text-zinc-950 dark:text-zinc-50">
                 Abdullah Al Zubaidi
               </h1>
