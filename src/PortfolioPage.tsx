@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 const PROJECTS = [
   {
@@ -61,6 +61,30 @@ export default function PortfolioPage() {
   const [dark, setDark] = useState(true)
   const [copied, setCopied] = useState(false)
   const [imgError, setImgError] = useState(false)
+  const [neko, setNeko] = useState("(=^･ω･^=)")
+  const nekoTimerRef = useRef<number | null>(null)
+  const nekoClickIdxRef = useRef(0)
+
+  const setNekoTemp = (face: string, holdMs?: number) => {
+    setNeko(face)
+    if (nekoTimerRef.current) window.clearTimeout(nekoTimerRef.current)
+    if (holdMs) {
+      nekoTimerRef.current = window.setTimeout(() => {
+        if (!document.hidden) setNeko("(=^･ω･^=)")
+      }, holdMs)
+    }
+  }
+
+  useEffect(() => {
+    const onVis = () => {
+      setNekoTemp(document.hidden ? "(=-ω-=) zzz" : "(=^･ω･^=)")
+    }
+    document.addEventListener("visibilitychange", onVis)
+    return () => {
+      document.removeEventListener("visibilitychange", onVis)
+      if (nekoTimerRef.current) window.clearTimeout(nekoTimerRef.current)
+    }
+  }, [])
 
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"))
@@ -118,12 +142,24 @@ export default function PortfolioPage() {
               </div>
             )}
             <div>
-              <div
-                aria-hidden="true"
-                className="mb-0.5 select-none font-mono text-[10px] leading-none tracking-widest text-zinc-400 opacity-75 dark:text-zinc-500"
+              <button
+                type="button"
+                onClick={() => {
+                  const faces = ["(=^-ω-^=)", "(=^◡^=)", "(^･o･^)ﾉ”", "(=^･ｪ･^=)"]
+                  const next = faces[nekoClickIdxRef.current % faces.length]
+                  nekoClickIdxRef.current += 1
+                  setNekoTemp(next, 2200)
+                }}
+                onMouseEnter={() => {
+                  if (neko === "(=^･ω･^=)") setNeko("(=^･ｪ･^=)")
+                }}
+                onMouseLeave={() => {
+                  if (neko === "(=^･ｪ･^=)") setNeko("(=^･ω･^=)")
+                }}
+                className="mb-1 block cursor-pointer select-none font-mono text-[11px] leading-none text-zinc-400 opacity-80 transition-colors hover:text-zinc-900 hover:opacity-100 dark:text-zinc-500 dark:hover:text-zinc-100"
               >
-                ^&nbsp;&nbsp;^
-              </div>
+                {neko}
+              </button>
               <h1 className="text-lg font-medium tracking-tight text-zinc-950 dark:text-zinc-50">
                 Abdullah Al Zubaidi
               </h1>
