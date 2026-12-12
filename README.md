@@ -1,55 +1,47 @@
-# Biomedical Portfolio (`websites-fire`)
+# Abdullah Al Zubaidi
 
-A clean, responsive personal portfolio website built for **Abdullah Al Zubaidi** using React, TypeScript, Vite, and Tailwind CSS.
+[Visit my portfolio](https://abdullah.idwhatname.workers.dev/)
 
-**Live Site:** [abdullah.idwhatname.workers.dev](https://abdullah.idwhatname.workers.dev)
+I study biological sciences at the University of Calgary. This is where I keep my web projects, teaching experience, coursework and contact links.
 
----
+[![The portfolio in dark mode with an ivory and gold butterfly beside the project list](public/portfolio.png)](https://abdullah.idwhatname.workers.dev/)
 
-## Overview
+## Follow the butterfly
 
-`websites-fire` is a single-page portfolio web application designed to showcase academic background, technical projects, skills, and contact details in a fast, modern interface.
+A DNA helix breaks into 5,200 particles. They gather at a single dot, unfold into a butterfly and scatter into a flock. One butterfly picks up the little `(=^･ω･^=)` above my name, takes it to a paper boat and brings it home. Try clicking the cat while it’s on the boat.
 
-## Features
+The loop takes 33 seconds. Use **Pause** or **Play** at any point. Expand the animation to jump to a scene, then press **Escape** to return to the page. The site starts paused when your device requests reduced motion.
 
-- **Responsive Single-Page Layout** — Sticky navigation bar with smooth scrolling across Home, Projects, Skills, About, and Contact sections.
-- **Interactive UI Elements** — Subtle animated gradient backdrops and custom CSS hover interactions.
-- **Dark Mode Ready** — Built with Tailwind CSS utility classes supporting light and dark palettes.
-- **Integrated Contact Form** — Ready-to-use Formspree contact submission flow alongside direct social links.
-- **Fast Static Builds** — Powered by Vite for near-instant HMR during development and optimized production bundles.
+## How it works
 
-## Tech Stack
+- [PortfolioPage.tsx](src/PortfolioPage.tsx) holds the page content, theme switch and interactive neko.
+- [art.ts](src/motion/art.ts) draws the wing patterns and folded paper on small offscreen canvases. [particles.ts](src/motion/particles.ts) samples the artwork once and assigns each particle a path.
+- [scene.ts](src/motion/scene.ts) projects the wings onto a 2D canvas and moves the actual neko button. Its place in the header stays reserved so the text never shifts.
+- [PortfolioScene.tsx](src/motion/PortfolioScene.tsx) loads the animation separately from the React page. [playback.ts](src/motion/playback.ts) keeps the clock independent of clicks, theme changes and React renders.
 
-- **Frontend:** React 18, TypeScript
-- **Styling:** Tailwind CSS, PostCSS, Autoprefixer
-- **Build Tool:** Vite 5
-- **Deployment:** Vercel (also compatible with Netlify and GitHub Pages)
+## Run locally
 
-## Setup & Installation
+Use Node.js 26 and npm.
 
-```bash
-# Clone the repository
-git clone https://github.com/TammyIsStuckInMyOven/websites-fire.git
-cd websites-fire
-
-# Install dependencies
-npm install
+```sh
+npm ci
+npm run dev
 ```
 
-## Usage
+To check TypeScript, build with Vite and preview the production files locally, run
 
-```bash
-# Start the local development server (default: http://localhost:5173)
-npm run dev
-
-# Build for production
+```sh
 npm run build
-
-# Preview the production build locally
 npm run preview
 ```
 
-### Deployment
+## Deploy
 
-- **Vercel:** Import the repository directly—Vite is detected automatically with zero configuration.
-- **Netlify:** Set the build command to `npm run build` and the publish directory to `dist`.
+Cloudflare Workers serves the static files in `dist/`. The Worker name and asset directory are in [wrangler.toml](wrangler.toml). With Wrangler signed in to the account that owns the `abdullah` Worker, run
+
+```sh
+npm run build
+npx wrangler@4 deploy
+```
+
+After deploying, check the [live site](https://abdullah.idwhatname.workers.dev/) in both themes at desktop and phone widths. In the expanded view, choose **Neko** to watch the pickup or **Boat** to see the landing.
