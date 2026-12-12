@@ -1,16 +1,32 @@
 import { useEffect, useRef, useState } from "react"
 import PortfolioScene from "./motion/PortfolioScene"
 
-const PROJECTS = [
+type PortfolioProject = {
+  name: string
+  description: string
+  meta: string
+  url: string
+  study: {
+    title: string
+    challenge: string
+    approach: string
+    outcome: string
+    flow: [string, string, string]
+  }
+}
+
+const PROJECTS: PortfolioProject[] = [
   {
     name: "drivebox",
     description: "Zero-compression private file host backed by Google Drive (5 TB) with KV short links, Discord embeds, expiring links, and per-user access keys.",
     meta: "Cloudflare Workers · KV · Drive API",
     url: "https://drivebox.idwhatname.workers.dev",
     study: {
-      title: "Picking up a dropped upload",
-      problem: "If a connection drops near the end of a large clip, the browser and Google Drive can disagree about how much made it through.",
-      solution: "I use the byte count Drive confirms. As long as the tab stays open, the upload can resume from there. If a batch fails, retrying skips the files that already finished.",
+      title: "Resume a large upload from Drive’s confirmed byte count",
+      challenge: "A dropped connection can leave the browser unsure how much of a large file Drive actually received. Starting over can mean sending the same bytes again.",
+      approach: "The browser asks the Worker to check the Drive upload session. It resumes from Drive’s acknowledged offset, retries temporary failures, and keeps finished files out of a retried batch.",
+      outcome: "A retry continues from the confirmed position while the tab stays open. The displayed progress reflects the bytes Drive accepted.",
+      flow: ["Browser sends chunks", "Worker checks offset", "Drive confirms bytes"],
     },
   },
   {
@@ -19,9 +35,11 @@ const PROJECTS = [
     meta: "TypeScript · Nitro · H3",
     url: "https://github.com/TammyIsStuckInMyOven/sudo-proxy",
     study: {
-      title: "One proxy across several hosts",
-      problem: "Browsers sometimes ask a server for permission before sending the actual request. Handling that check separately on each host would mean maintaining several versions of the same logic.",
-      solution: "I put the permission check and header rules in one TypeScript handler. Nitro lets me use that handler on Cloudflare Workers, in a Node app, or inside Docker.",
+      title: "Route browser requests through one configurable proxy",
+      challenge: "A browser request can be stopped by a CORS preflight before it reaches its destination. Requests also need selected headers forwarded and the response headers adjusted on the way back.",
+      approach: "A shared H3 route handles preflight requests, checks optional Turnstile or signed-token access, filters request headers, then forwards the response with adjusted headers.",
+      outcome: "One handler contains the request flow. Nitro provides build targets for Cloudflare Workers, Node, and other runtimes.",
+      flow: ["Browser request", "H3 proxy route", "Destination response"],
     },
   },
   {
@@ -30,23 +48,27 @@ const PROJECTS = [
     meta: "React · TypeScript · Canvas",
     url: "https://github.com/TammyIsStuckInMyOven/websites-fire",
     study: {
-      title: "Keeping the butterfly in flight",
-      problem: "Try switching themes while the butterfly is moving. Its colors change, but it keeps going from the same spot.",
-      solution: "I gave the animation its own clock. React handles the buttons and theme, while Canvas draws the particles. That lets you play with the cat without restarting the 33-second loop.",
+      title: "Choreograph a 33-second particle animation",
+      challenge: "The portfolio animation moves through several distinct forms. Each particle needs a repeatable path so those shapes assemble in time with the scene.",
+      approach: "A seeded random source creates 5,200 particles and their choreography. The scene draws a helix, releases the butterfly into a flock, then brings the particles back to form a paper boat.",
+      outcome: "The same inputs produce the same animation sequence, so its timing and transitions stay in sync from one playthrough to the next.",
+      flow: ["DNA helix", "Butterfly flock", "Paper boat"],
     },
   },
 ]
 
-const SIDE_PROJECTS = [
+const SIDE_PROJECTS: PortfolioProject[] = [
   {
     name: "Discord-Bot-main",
     description: "Auto-sharded Discord.js v14 server bot with MongoDB and 30+ moderation, music, and utility modules.",
     meta: "Node.js · Discord.js · MongoDB",
     url: "https://github.com/TammyIsStuckInMyOven/Discord-Bot-main",
     study: {
-      title: "Finding the command that failed",
-      problem: "A ticket command and a music request can fail for very different reasons. With more than 30 command categories, I wanted to know where to start looking.",
-      solution: "I grouped related commands into modules and split the bot’s connections into groups called shards. Separate logs for commands, errors and shards help narrow down what happened.",
+      title: "Organize a large Discord bot as it starts up",
+      challenge: "A bot with many command categories and event handlers needs a predictable way to load its features and report problems.",
+      approach: "A shard manager starts the bot processes. Each bot process loads command and event modules, while separate webhook logs report command, shard, and error activity.",
+      outcome: "Startup, feature loading, and runtime reporting each have a distinct place in the project, making the system easier to inspect.",
+      flow: ["Shard manager", "Bot processes", "Command & event modules"],
     },
   },
   {
@@ -55,14 +77,16 @@ const SIDE_PROJECTS = [
     meta: "1,385 PNGs · Static Web",
     url: "https://github.com/TammyIsStuckInMyOven/rotmgskinslib",
     study: {
-      title: "Two skins with the same name",
-      problem: "Both the Warrior and the Knight have a Cyber Cop skin. A filename like cyber-cop.png leaves out which one you want.",
-      solution: "I included the ID, class and skin name in each filename. A tool can tell 10081-warrior-cyber-cop.png from 10085-knight-cyber-cop.png just by reading the path.",
+      title: "Find the right sprite among 1,385 skins",
+      challenge: "Different character classes can have skins with the same display name. Searching by the name alone can point to the wrong sprite.",
+      approach: "Each filename includes the skin ID, character class, and skin name, such as 10081-warrior-cyber-cop.png.",
+      outcome: "A person or script can identify the exact asset from its filename, then serve the PNG directly from the static library.",
+      flow: ["Skin ID", "Character class", "Named PNG"],
     },
   },
 ]
 
-function ProjectRow({ project }: { project: (typeof PROJECTS)[number] }) {
+function ProjectRow({ project }: { project: PortfolioProject }) {
   const { name, url, meta, description, study } = project
   return (
     <li className="focus-item">
@@ -88,10 +112,24 @@ function ProjectRow({ project }: { project: (typeof PROJECTS)[number] }) {
           Case study
           <span aria-hidden="true" className="size-1.5 rotate-45 border-b border-r border-current transition-transform group-open/study:rotate-[225deg]" />
         </summary>
-        <div className="mt-2 space-y-2 border-l border-zinc-300 pl-4 text-sm leading-[22px] text-zinc-600 dark:border-zinc-700 dark:text-zinc-300 [overflow-wrap:anywhere]">
-          <h3 className="font-medium text-zinc-900 dark:text-zinc-100">{study.title}</h3>
-          <p>{study.problem}</p>
-          <p>{study.solution}</p>
+        <div className="mt-2 border-l border-zinc-300 pl-4 dark:border-zinc-700">
+          <h3 className="text-sm font-medium leading-5 text-zinc-900 dark:text-zinc-100">{study.title}</h3>
+          <div className="mt-3 grid grid-cols-1 gap-x-3 gap-y-1.5 text-sm leading-[21px] [overflow-wrap:anywhere] sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:gap-y-2">
+            <span className="pt-0.5 text-[10px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Challenge</span>
+            <p className="text-zinc-600 dark:text-zinc-300">{study.challenge}</p>
+            <span className="pt-0.5 text-[10px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Approach</span>
+            <p className="text-zinc-600 dark:text-zinc-300">{study.approach}</p>
+            <span className="pt-0.5 text-[10px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Outcome</span>
+            <p className="text-zinc-600 dark:text-zinc-300">{study.outcome}</p>
+          </div>
+          <ol aria-label={`${name} workflow`} className="mt-4 mb-2 flex items-center gap-2 text-[10px] leading-4 text-zinc-500 dark:text-zinc-400">
+            {study.flow.map((step, index) => (
+              <li key={step} className="flex min-w-0 flex-1 items-center gap-2">
+                <span className="min-w-0 leading-4">{step}</span>
+                {index < study.flow.length - 1 && <span aria-hidden="true" className="h-px min-w-2 flex-1 bg-zinc-300 dark:bg-zinc-700" />}
+              </li>
+            ))}
+          </ol>
         </div>
       </details>
     </li>
