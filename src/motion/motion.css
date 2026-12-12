@@ -1,0 +1,193 @@
+.portfolio {
+  --ink: #18181b;
+  --soft: #66666c;
+  --gold: #896330;
+  isolation: isolate;
+  overflow-x: clip;
+}
+.dark .portfolio {
+  --ink: #f4f4f5;
+  --soft: #a1a1aa;
+  --gold: #e6d6b9;
+}
+.flight-canvas {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.portfolio main {
+  padding-block: clamp(56px, 10vw, 96px) 90px;
+}
+.neko-berth {
+  position: relative;
+  display: block;
+  width: fit-content;
+  height: 13px;
+  margin-bottom: 4px;
+}
+.neko-berth button {
+  height: 13px;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+  transform-origin: 50% 50%;
+}
+.neko-berth .riding {
+  color: var(--passenger);
+  opacity: 1;
+  transition: none;
+}
+.portfolio[data-expanded="true"] main {
+  visibility: hidden;
+  pointer-events: none;
+}
+.portfolio[data-expanded="true"] .riding {
+  visibility: visible;
+  pointer-events: auto;
+}
+html:has(.portfolio[data-expanded="true"]) {
+  overflow: hidden;
+}
+.motion-controls,
+.chapters,
+.playback {
+  display: flex;
+  align-items: center;
+}
+.motion-controls {
+  position: fixed;
+  bottom: 12px;
+  right: 18px;
+  z-index: 3;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--soft);
+}
+.motion-controls button {
+  min-height: 34px;
+  touch-action: manipulation;
+}
+.motion-controls button:hover,
+.motion-controls button:focus-visible {
+  color: var(--ink);
+}
+.motion-controls [aria-current] {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.motion-controls .playback {
+  gap: 6px;
+  width: 58px;
+}
+.motion-controls .expand {
+  display: grid;
+  place-items: center;
+  width: 28px;
+}
+.chapters {
+  gap: clamp(10px, 3vw, 24px);
+  margin-right: clamp(5px, 3vw, 28px);
+}
+.portfolio[data-expanded="true"] .motion-controls {
+  inset: auto 0 8px;
+  justify-content: center;
+}
+@media (max-width: 860px) {
+  .portfolio[data-motion="true"] main {
+    /* Reserve the artwork's space while its module loads. */
+    padding-top: calc(var(--sky, min(54vh, clamp(196px, 49vw, 313px)) + 28px) + 14px);
+  }
+  .portfolio[data-expanded="false"] .motion-controls {
+    top: 4px;
+    right: 9px;
+    bottom: auto;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.9);
+    padding-left: 7px;
+  }
+  .dark .portfolio[data-expanded="false"] .motion-controls {
+    background: rgba(9, 9, 11, 0.9);
+  }
+}
+@media (max-width: 580px) {
+  .portfolio main {
+    padding-inline: 22px;
+  }
+  .portfolio header {
+    gap: 10px;
+  }
+  .portfolio header > div {
+    gap: 12px;
+  }
+  .portfolio header img {
+    width: 44px;
+    height: 44px;
+  }
+  .portfolio header p {
+    font-size: 12px;
+    line-height: 1.55;
+    max-width: 235px;
+    text-wrap: balance;
+  }
+  .portfolio header h1 {
+    font-size: 17px;
+  }
+  .portfolio section {
+    margin-top: 42px;
+  }
+  .portfolio .focus-item a .shrink-0 {
+    flex-shrink: 1;
+    text-align: right;
+    font-size: 11px;
+  }
+  .portfolio .focus-item a > div {
+    gap: 8px;
+  }
+  .portfolio .focus-item a > div > span:first-child {
+    flex-shrink: 0;
+  }
+  .motion-controls {
+    font-size: 11.5px;
+    gap: 6px;
+  }
+}
+@media (max-width: 370px) {
+  .portfolio main {
+    padding-inline: 15px;
+  }
+  .portfolio header img {
+    width: 35px;
+    height: 35px;
+  }
+  .portfolio header h1 {
+    font-size: 15px;
+  }
+  .chapters {
+    gap: 2.5vw;
+    margin-right: 3px;
+  }
+  .motion-controls {
+    font-size: 11px;
+  }
+  .motion-controls .playback {
+    width: 48px;
+    gap: 3px;
+  }
+}
+@media (max-width: 310px) {
+  .motion-controls .playback {
+    width: 23px;
+  }
+  .playback span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

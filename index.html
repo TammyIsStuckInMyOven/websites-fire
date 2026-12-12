@@ -6,9 +6,19 @@
     <meta name="theme-color" content="#09090b" />
     <meta
       name="description"
-      content="Abdullah Al Zubaidi — Biological Sciences student at the University of Calgary."
+      content="I study biological sciences at the University of Calgary and build web apps and automation tools. Explore my projects, teaching experience and coursework."
     />
-    <title>Abdullah Al Zubaidi</title>
+    <title>Abdullah Al Zubaidi · Biology &amp; software</title>
+    <link rel="canonical" href="https://abdullah.idwhatname.workers.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://abdullah.idwhatname.workers.dev/" />
+    <meta property="og:title" content="Abdullah Al Zubaidi · Biology &amp; software" />
+    <meta property="og:description" content="My projects, teaching experience and coursework as a Biological Sciences student at the University of Calgary." />
+    <meta property="og:image" content="https://abdullah.idwhatname.workers.dev/portfolio.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Abdullah Al Zubaidi’s portfolio with a gold and ivory butterfly beside the project list." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/jpeg" href="/avatar.jpg" />
     <script>
       (function () {
@@ -16,6 +26,7 @@
           var saved = localStorage.getItem("theme");
           if (saved === "light") {
             document.documentElement.classList.remove("dark");
+            document.querySelector('meta[name="theme-color"]').content = "#ffffff";
           } else {
             document.documentElement.classList.add("dark");
           }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import PortfolioScene from "./motion/PortfolioScene"
 
 const PROJECTS = [
   {
@@ -15,8 +16,8 @@ const PROJECTS = [
   },
   {
     name: "websites-fire",
-    description: "Source code for this personal site.",
-    meta: "React · TypeScript · Vite",
+    description: "The source for this site, including the 5,200 particles that turn a DNA helix into a butterfly.",
+    meta: "React · TypeScript · Canvas",
     url: "https://github.com/TammyIsStuckInMyOven/websites-fire",
   },
 ]
@@ -58,7 +59,8 @@ const COMPLETED_COURSES = [
 ]
 
 export default function PortfolioPage() {
-  const [dark, setDark] = useState(true)
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"))
+  const nekoRef = useRef<HTMLButtonElement>(null)
   const [copied, setCopied] = useState(false)
   const [imgError, setImgError] = useState(false)
   const [neko, setNeko] = useState("(=^･ω･^=)")
@@ -86,14 +88,11 @@ export default function PortfolioPage() {
     }
   }, [])
 
-  useEffect(() => {
-    setDark(document.documentElement.classList.contains("dark"))
-  }, [])
-
   const toggleTheme = () => {
     const next = !dark
     setDark(next)
     document.documentElement.classList.toggle("dark", next)
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next ? "#09090b" : "#ffffff")
     try {
       localStorage.setItem("theme", next ? "dark" : "light")
     } catch {
@@ -124,7 +123,7 @@ export default function PortfolioPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+    <PortfolioScene dark={dark} nekoRef={nekoRef}>
       <main className="mx-auto max-w-xl px-6 py-16 sm:py-24">
         {/* Header / Intro */}
         <header className="flex items-start justify-between gap-4">
@@ -142,24 +141,28 @@ export default function PortfolioPage() {
               </div>
             )}
             <div>
-              <button
-                type="button"
-                onClick={() => {
-                  const faces = ["(=^-ω-^=)", "(=^◡^=)", "(^･o･^)ﾉ”", "(=^･ｪ･^=)"]
-                  const next = faces[nekoClickIdxRef.current % faces.length]
-                  nekoClickIdxRef.current += 1
-                  setNekoTemp(next, 2200)
-                }}
-                onMouseEnter={() => {
-                  if (neko === "(=^･ω･^=)") setNeko("(=^･ｪ･^=)")
-                }}
-                onMouseLeave={() => {
-                  if (neko === "(=^･ｪ･^=)") setNeko("(=^･ω･^=)")
-                }}
-                className="mb-1 block cursor-pointer select-none font-mono text-[11px] leading-none text-zinc-400 opacity-80 transition-colors hover:text-zinc-900 hover:opacity-100 dark:text-zinc-500 dark:hover:text-zinc-100"
-              >
-                {neko}
-              </button>
+              <span className="neko-berth">
+                <button
+                  ref={nekoRef}
+                  aria-label="Say hello to the neko"
+                  type="button"
+                  onClick={() => {
+                    const faces = ["(=^-ω-^=)", "(=^◡^=)", "(^･o･^)ﾉ”", "(=^･ｪ･^=)"]
+                    const next = faces[nekoClickIdxRef.current % faces.length]
+                    nekoClickIdxRef.current += 1
+                    setNekoTemp(next, 2200)
+                  }}
+                  onMouseEnter={() => {
+                    if (neko === "(=^･ω･^=)") setNeko("(=^･ｪ･^=)")
+                  }}
+                  onMouseLeave={() => {
+                    if (neko === "(=^･ｪ･^=)") setNeko("(=^･ω･^=)")
+                  }}
+                  className="block cursor-pointer select-none font-mono text-[11px] leading-none text-zinc-400 opacity-80 transition-colors hover:text-zinc-900 hover:opacity-100 dark:text-zinc-500 dark:hover:text-zinc-100"
+                >
+                  {neko}
+                </button>
+              </span>
               <h1 className="text-lg font-medium tracking-tight text-zinc-950 dark:text-zinc-50">
                 Abdullah Al Zubaidi
               </h1>
@@ -356,6 +359,6 @@ export default function PortfolioPage() {
           </p>
         </footer>
       </main>
-    </div>
+    </PortfolioScene>
   )
 }
