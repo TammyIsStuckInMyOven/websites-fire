@@ -7,18 +7,33 @@ const PROJECTS = [
     description: "Zero-compression private file host backed by Google Drive (5 TB) with KV short links, Discord embeds, expiring links, and per-user access keys.",
     meta: "Cloudflare Workers · KV · Drive API",
     url: "https://drivebox.idwhatname.workers.dev",
+    study: {
+      title: "Picking up a dropped upload",
+      problem: "If a connection drops near the end of a large clip, the browser and Google Drive can disagree about how much made it through.",
+      solution: "I use the byte count Drive confirms. As long as the tab stays open, the upload can resume from there. If a batch fails, retrying skips the files that already finished.",
+    },
   },
   {
     name: "sudo-proxy",
     description: "Multi-platform CORS reverse proxy with header rewriting and optional Turnstile auth.",
     meta: "TypeScript · Nitro · H3",
     url: "https://github.com/TammyIsStuckInMyOven/sudo-proxy",
+    study: {
+      title: "One proxy across several hosts",
+      problem: "Browsers sometimes ask a server for permission before sending the actual request. Handling that check separately on each host would mean maintaining several versions of the same logic.",
+      solution: "I put the permission check and header rules in one TypeScript handler. Nitro lets me use that handler on Cloudflare Workers, in a Node app, or inside Docker.",
+    },
   },
   {
     name: "websites-fire",
     description: "The source for this site, including the 5,200 particles that turn a DNA helix into a butterfly.",
     meta: "React · TypeScript · Canvas",
     url: "https://github.com/TammyIsStuckInMyOven/websites-fire",
+    study: {
+      title: "Keeping the butterfly in flight",
+      problem: "Try switching themes while the butterfly is moving. Its colors change, but it keeps going from the same spot.",
+      solution: "I gave the animation its own clock. React handles the buttons and theme, while Canvas draws the particles. That lets you play with the cat without restarting the 33-second loop.",
+    },
   },
 ]
 
@@ -28,14 +43,60 @@ const SIDE_PROJECTS = [
     description: "Auto-sharded Discord.js v14 server bot with MongoDB and 30+ moderation, music, and utility modules.",
     meta: "Node.js · Discord.js · MongoDB",
     url: "https://github.com/TammyIsStuckInMyOven/Discord-Bot-main",
+    study: {
+      title: "Finding the command that failed",
+      problem: "A ticket command and a music request can fail for very different reasons. With more than 30 command categories, I wanted to know where to start looking.",
+      solution: "I grouped related commands into modules and split the bot’s connections into groups called shards. Separate logs for commands, errors and shards help narrow down what happened.",
+    },
   },
   {
     name: "rotmgskinslib",
     description: "Curated sprite library of 1,385 Realm of the Mad God character skins in PNG format.",
     meta: "1,385 PNGs · Static Web",
     url: "https://github.com/TammyIsStuckInMyOven/rotmgskinslib",
+    study: {
+      title: "Two skins with the same name",
+      problem: "Both the Warrior and the Knight have a Cyber Cop skin. A filename like cyber-cop.png leaves out which one you want.",
+      solution: "I included the ID, class and skin name in each filename. A tool can tell 10081-warrior-cyber-cop.png from 10085-knight-cyber-cop.png just by reading the path.",
+    },
   },
 ]
+
+function ProjectRow({ project }: { project: (typeof PROJECTS)[number] }) {
+  const { name, url, meta, description, study } = project
+  return (
+    <li className="focus-item">
+      <a
+        href={url}
+        target="_blank"
+        rel="noreferrer"
+        className="group/item block -mx-3 rounded-lg px-3 pt-2 transition-colors hover:bg-zinc-100/80 dark:hover:bg-zinc-900/80"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+          <span className="text-sm font-medium text-zinc-900 group-hover/item:underline group-hover/item:underline-offset-4 dark:text-zinc-100">
+            {name}
+          </span>
+          <span className="text-xs text-zinc-500 max-[450px]:w-full dark:text-zinc-400">{meta}</span>
+        </div>
+        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{description}</p>
+      </a>
+      <details name="project-studies" className="group/study">
+        <summary
+          aria-label={`Case study for ${name}`}
+          className="flex w-fit cursor-pointer list-none items-center gap-2 py-2.5 text-xs text-zinc-600 hover:text-zinc-900 group-open/study:text-zinc-900 sm:py-1.5 dark:text-zinc-400 dark:hover:text-zinc-200 dark:group-open/study:text-zinc-200 [&::-webkit-details-marker]:hidden"
+        >
+          Case study
+          <span aria-hidden="true" className="size-1.5 rotate-45 border-b border-r border-current transition-transform group-open/study:rotate-[225deg]" />
+        </summary>
+        <div className="mt-2 space-y-2 border-l border-zinc-300 pl-4 text-sm leading-[22px] text-zinc-600 dark:border-zinc-700 dark:text-zinc-300 [overflow-wrap:anywhere]">
+          <h3 className="font-medium text-zinc-900 dark:text-zinc-100">{study.title}</h3>
+          <p>{study.problem}</p>
+          <p>{study.solution}</p>
+        </div>
+      </details>
+    </li>
+  )
+}
 
 const EXPERIENCE = [
   { date: "2026 – now", role: "Teacher", org: "Kumon Canada" },
@@ -193,26 +254,7 @@ export default function PortfolioPage() {
           </h2>
           <ul className="focus-list mt-4 space-y-5">
             {PROJECTS.map((project) => (
-              <li key={project.name} className="focus-item">
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group block -mx-3 rounded-lg px-3 py-2 transition-colors hover:bg-zinc-100/80 dark:hover:bg-zinc-900/80"
-                >
-                  <div className="flex items-baseline justify-between gap-4">
-                    <span className="text-sm font-medium text-zinc-900 group-hover:underline group-hover:underline-offset-4 dark:text-zinc-100">
-                      {project.name}
-                    </span>
-                    <span className="shrink-0 text-xs text-zinc-400 dark:text-zinc-500">
-                      {project.meta}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                    {project.description}
-                  </p>
-                </a>
-              </li>
+              <ProjectRow key={project.name} project={project} />
             ))}
           </ul>
 
@@ -223,26 +265,7 @@ export default function PortfolioPage() {
             </summary>
             <ul className="focus-list mt-3 space-y-4">
               {SIDE_PROJECTS.map((project) => (
-                <li key={project.name} className="focus-item">
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group/item block -mx-3 rounded-lg px-3 py-2 transition-colors hover:bg-zinc-100/80 dark:hover:bg-zinc-900/80"
-                  >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <span className="text-sm font-medium text-zinc-900 group-hover/item:underline group-hover/item:underline-offset-4 dark:text-zinc-100">
-                        {project.name}
-                      </span>
-                      <span className="shrink-0 text-xs text-zinc-400 dark:text-zinc-500">
-                        {project.meta}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                      {project.description}
-                    </p>
-                  </a>
-                </li>
+                <ProjectRow key={project.name} project={project} />
               ))}
             </ul>
           </details>
