@@ -18,7 +18,7 @@ export default function PortfolioScene({ dark, nekoRef, children }: Props) {
   const [player, setPlayer] = useState<Player | null>(null)
   const [unavailable, setUnavailable] = useState(false)
   const [expanded, setExpanded] = useState(false)
-  const [playing, setPlaying] = useState(() => !matchMedia("(prefers-reduced-motion: reduce)").matches)
+  const [playing, setPlaying] = useState(true)
   const [chapter, setChapter] = useState(0)
 
   // Loading and drawing are independent of React updates to the page or the neko.
@@ -56,17 +56,11 @@ export default function PortfolioScene({ dark, nekoRef, children }: Props) {
     player?.play(playing)
   }, [player, playing])
   useEffect(() => {
-    const preference = matchMedia("(prefers-reduced-motion: reduce)")
-    const reduce = () => {
-      if (preference.matches) setPlaying(false)
-    }
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setExpanded(false)
     }
-    preference.addEventListener("change", reduce)
     document.addEventListener("keydown", escape)
     return () => {
-      preference.removeEventListener("change", reduce)
       document.removeEventListener("keydown", escape)
     }
   }, [])

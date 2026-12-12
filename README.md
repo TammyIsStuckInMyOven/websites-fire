@@ -10,7 +10,7 @@ I study biological sciences at the University of Calgary. This is where I keep m
 
 A DNA helix breaks into 5,200 particles. They gather at a single dot, unfold into a butterfly and scatter into a flock. One butterfly picks up the little `(=^･ω･^=)` above my name, takes it to a paper boat and brings it home. Try clicking the cat while it’s on the boat.
 
-The loop takes 33 seconds. Use **Pause** or **Play** at any point. Expand the animation to jump to a scene, then press **Escape** to return to the page. The site starts paused when your device requests reduced motion.
+The 33-second loop starts automatically on every visit, even with reduced motion enabled. Choose **Pause** to freeze the animation and **Play** to resume from the same spot. Expand the animation to jump to a scene, then press **Escape** to return to the page.
 
 ## How it works
 
