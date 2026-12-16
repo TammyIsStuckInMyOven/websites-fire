@@ -4,134 +4,59 @@ import PortfolioScene from "./motion/PortfolioScene"
 type PortfolioProject = {
   name: string
   description: string
-  meta: string
+  label: string
   url: string
-  study: {
-    title: string
-    challenge: string
-    approach: string
-    outcome: string
-    flow: [string, string, string]
-  }
+  external?: boolean
 }
 
 const PROJECTS: PortfolioProject[] = [
   {
     name: "drivebox",
-    description: "Zero-compression private file host backed by Google Drive (5 TB) with KV short links, Discord embeds, expiring links, and per-user access keys.",
-    meta: "Cloudflare Workers · KV · Drive API",
-    url: "https://drivebox.idwhatname.workers.dev",
-    study: {
-      title: "Making my Streamable-style clip host handle paused uploads",
-      challenge: "I wanted people to upload and share video clips. Large uploads could pause or get interrupted, so I needed a way for them to continue without sending the whole file again.",
-      approach: "The browser uploads in chunks to a resumable Google Drive session. When the upload resumes, the Worker checks how many bytes Drive accepted and continues from that point. Batch retries skip files that already finished.",
-      outcome: "An interrupted upload can continue in the same open tab from its saved position, so people do not have to start that clip over.",
-      flow: ["Browser sends chunks", "Worker checks offset", "Drive confirms bytes"],
-    },
+    description: "Private clip and file host backed by Google Drive with short links and resumable uploads.",
+    label: "/drivebox",
+    url: "https://abdulla.one/drivebox",
   },
   {
-    name: "sudo-proxy",
-    description: "Multi-platform CORS reverse proxy with header rewriting and optional Turnstile auth.",
-    meta: "TypeScript · Nitro · H3",
-    url: "https://github.com/TammyIsStuckInMyOven/sudo-proxy",
-    study: {
-      title: "Route browser requests through one configurable proxy",
-      challenge: "A browser request can be stopped by a CORS preflight before it reaches its destination. Requests also need selected headers forwarded and the response headers adjusted on the way back.",
-      approach: "A shared H3 route handles preflight requests, checks optional Turnstile or signed-token access, filters request headers, then forwards the response with adjusted headers.",
-      outcome: "One handler contains the request flow. Nitro provides build targets for Cloudflare Workers, Node, and other runtimes.",
-      flow: ["Browser request", "H3 proxy route", "Destination response"],
-    },
+    name: "reflex",
+    description: "Six hard reaction, aim, memory, and tracking games with global leaderboards.",
+    label: "/reflex",
+    url: "https://abdulla.one/reflex",
   },
   {
-    name: "websites-fire",
-    description: "The source for this site, including the 5,200 particles that turn a DNA helix into a butterfly.",
-    meta: "React · TypeScript · Canvas",
-    url: "https://github.com/TammyIsStuckInMyOven/websites-fire",
-    study: {
-      title: "Choreograph a 33-second particle animation",
-      challenge: "The portfolio animation moves through several distinct forms. Each particle needs a repeatable path so those shapes assemble in time with the scene.",
-      approach: "A seeded random source creates 5,200 particles and their choreography. The scene draws a helix, releases the butterfly into a flock, then brings the particles back to form a paper boat.",
-      outcome: "The same inputs produce the same animation sequence, so its timing and transitions stay in sync from one playthrough to the next.",
-      flow: ["DNA helix", "Butterfly flock", "Paper boat"],
-    },
-  },
-]
-
-const SIDE_PROJECTS: PortfolioProject[] = [
-  {
-    name: "Discord-Bot-main",
-    description: "Auto-sharded Discord.js v14 server bot with MongoDB and 30+ moderation, music, and utility modules.",
-    meta: "Node.js · Discord.js · MongoDB",
-    url: "https://github.com/TammyIsStuckInMyOven/Discord-Bot-main",
-    study: {
-      title: "Organize a large Discord bot as it starts up",
-      challenge: "A bot with many command categories and event handlers needs a predictable way to load its features and report problems.",
-      approach: "A shard manager starts the bot processes. Each bot process loads command and event modules, while separate webhook logs report command, shard, and error activity.",
-      outcome: "Startup, feature loading, and runtime reporting each have a distinct place in the project, making the system easier to inspect.",
-      flow: ["Shard manager", "Bot processes", "Command & event modules"],
-    },
+    name: "thin section",
+    description: "Mitosis microscope game — spot the right stage of the cell cycle in onion root tips.",
+    label: "/thin-section",
+    url: "https://abdulla.one/thin-section/",
   },
   {
-    name: "rotmgskinslib",
-    description: "Curated sprite library of 1,385 Realm of the Mad God character skins in PNG format.",
-    meta: "1,385 PNGs · Static Web",
-    url: "https://github.com/TammyIsStuckInMyOven/rotmgskinslib",
-    study: {
-      title: "Find the right sprite among 1,385 skins",
-      challenge: "Different character classes can have skins with the same display name. Searching by the name alone can point to the wrong sprite.",
-      approach: "Each filename includes the skin ID, character class, and skin name, such as 10081-warrior-cyber-cop.png.",
-      outcome: "A person or script can identify the exact asset from its filename, then serve the PNG directly from the static library.",
-      flow: ["Skin ID", "Character class", "Named PNG"],
-    },
+    name: "GitHub",
+    description: "Source code for these apps along with proxies, bots, and smaller tools.",
+    label: "github ↗",
+    url: "https://github.com/TammyIsStuckInMyOven",
+    external: true,
   },
 ]
 
 function ProjectRow({ project }: { project: PortfolioProject }) {
-  const { name, url, meta, description, study } = project
+  const { name, url, label, description, external } = project
   return (
     <li className="focus-item">
       <a
         href={url}
-        target="_blank"
-        rel="noreferrer"
-        className="group/item block -mx-3 rounded-lg px-3 pt-2 transition-colors hover:bg-zinc-100/80 dark:hover:bg-zinc-900/80"
+        target={external ? "_blank" : undefined}
+        rel={external ? "noreferrer" : undefined}
+        className="group/item block -mx-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-zinc-100/80 dark:hover:bg-zinc-900/80"
       >
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+        <div className="flex items-baseline justify-between gap-4">
           <span className="text-sm font-medium text-zinc-900 group-hover/item:underline group-hover/item:underline-offset-4 dark:text-zinc-100">
             {name}
           </span>
-          <span className="text-xs text-zinc-500 max-[450px]:w-full dark:text-zinc-400">{meta}</span>
+          <span className="shrink-0 font-mono text-xs text-zinc-400 transition-colors group-hover/item:text-zinc-700 dark:text-zinc-500 dark:group-hover/item:text-zinc-300">
+            {label}
+          </span>
         </div>
-        <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{description}</p>
+        <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">{description}</p>
       </a>
-      <details name="project-studies" className="group/study">
-        <summary
-          aria-label={`Case study for ${name}`}
-          className="flex w-fit cursor-pointer list-none items-center gap-2 py-2.5 text-xs text-zinc-600 hover:text-zinc-900 group-open/study:text-zinc-900 sm:py-1.5 dark:text-zinc-400 dark:hover:text-zinc-200 dark:group-open/study:text-zinc-200 [&::-webkit-details-marker]:hidden"
-        >
-          Case study
-          <span aria-hidden="true" className="size-1.5 rotate-45 border-b border-r border-current transition-transform group-open/study:rotate-[225deg]" />
-        </summary>
-        <div className="mt-2 border-l border-zinc-300 pl-4 dark:border-zinc-700">
-          <h3 className="text-sm font-medium leading-5 text-zinc-900 dark:text-zinc-100">{study.title}</h3>
-          <div className="mt-3 grid grid-cols-1 gap-x-3 gap-y-1.5 text-sm leading-[21px] [overflow-wrap:anywhere] sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:gap-y-2">
-            <span className="pt-0.5 text-[10px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Challenge</span>
-            <p className="text-zinc-600 dark:text-zinc-300">{study.challenge}</p>
-            <span className="pt-0.5 text-[10px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Approach</span>
-            <p className="text-zinc-600 dark:text-zinc-300">{study.approach}</p>
-            <span className="pt-0.5 text-[10px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Outcome</span>
-            <p className="text-zinc-600 dark:text-zinc-300">{study.outcome}</p>
-          </div>
-          <ol aria-label={`${name} workflow`} className="mt-4 mb-2 flex items-center gap-2 text-[10px] leading-4 text-zinc-500 dark:text-zinc-400">
-            {study.flow.map((step, index) => (
-              <li key={step} className="flex min-w-0 flex-1 items-center gap-2">
-                <span className="min-w-0 leading-4">{step}</span>
-                {index < study.flow.length - 1 && <span aria-hidden="true" className="h-px min-w-2 flex-1 bg-zinc-300 dark:bg-zinc-700" />}
-              </li>
-            ))}
-          </ol>
-        </div>
-      </details>
     </li>
   )
 }
@@ -282,35 +207,23 @@ export default function PortfolioPage() {
 
         <p className="mt-8 text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
           Second-year BSc Biological Sciences student at the University of Calgary (2025&ndash;2029).
-          Outside of class I build small web apps, reverse proxies, and automation tools, and teach math and science.
+          Outside of class I build small web apps and tools, and teach math and science.
         </p>
 
         {/* Projects */}
-        <section className="mt-14">
+        <section className="mt-12">
           <h2 className="text-xs font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
             Projects
           </h2>
-          <ul className="focus-list mt-4 space-y-5">
+          <ul className="focus-list mt-3 space-y-1">
             {PROJECTS.map((project) => (
               <ProjectRow key={project.name} project={project} />
             ))}
           </ul>
-
-          <details className="group mt-5">
-            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-xs text-zinc-400 transition-colors hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-300">
-              <span className="inline-block text-[10px] transition-transform group-open:rotate-90">▸</span>
-              <span>side projects for fun</span>
-            </summary>
-            <ul className="focus-list mt-3 space-y-4">
-              {SIDE_PROJECTS.map((project) => (
-                <ProjectRow key={project.name} project={project} />
-              ))}
-            </ul>
-          </details>
         </section>
 
         {/* Experience */}
-        <section className="mt-14">
+        <section className="mt-12">
           <h2 className="text-xs font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
             Experience
           </h2>
@@ -333,7 +246,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* Stack & Coursework */}
-        <section className="mt-14 space-y-3 text-sm">
+        <section className="mt-12 space-y-3 text-sm">
           <h2 className="text-xs font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
             Currently
           </h2>
@@ -343,7 +256,7 @@ export default function PortfolioPage() {
           </p>
           <p className="text-zinc-600 dark:text-zinc-400">
             <span className="text-zinc-900 dark:text-zinc-200">Stack:</span>{" "}
-            TypeScript, JavaScript, Python, React, Next.js, Node.js, Tailwind CSS, MongoDB, Docker.
+            TypeScript, JavaScript, Python, React, Next.js, Node.js, Tailwind CSS, Cloudflare Workers, MongoDB, Docker.
           </p>
 
           <details className="group pt-2">
@@ -375,7 +288,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* Links */}
-        <footer className="mt-16 border-t border-zinc-200 pt-8 text-sm dark:border-zinc-800">
+        <footer className="mt-14 border-t border-zinc-200 pt-8 text-sm dark:border-zinc-800">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-zinc-600 dark:text-zinc-400">
             <a
               href="mailto:abdullaaqeelalzubaidi@gmail.com"
