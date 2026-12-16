@@ -1,5 +1,11 @@
 name = "abdullah"
 compatibility_date = "2025-04-01"
+workers_dev = true
+
+routes = [
+  { pattern = "abdulla.one", custom_domain = true },
+  { pattern = "www.abdulla.one", custom_domain = true },
+]
 
 [assets]
 directory = "./dist"
