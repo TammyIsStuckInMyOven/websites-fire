@@ -11,6 +11,12 @@ type PortfolioProject = {
 
 const PROJECTS: PortfolioProject[] = [
   {
+    name: "tunnels",
+    description: "Find an indoor route across UCalgary, a study spot, or a room you can book.",
+    label: "/tunnels",
+    url: "https://abdulla.one/tunnels/",
+  },
+  {
     name: "drivebox",
     description: "Private clip and file host backed by Google Drive with short links and resumable uploads.",
     label: "/drivebox",
