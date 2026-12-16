@@ -17,10 +17,10 @@ const PROJECTS: PortfolioProject[] = [
     url: "https://abdulla.one/drivebox",
   },
   {
-    name: "reflex",
+    name: "koi",
     description: "Six hard reaction, aim, memory, and tracking games with global leaderboards.",
-    label: "/reflex",
-    url: "https://abdulla.one/reflex",
+    label: "/koi",
+    url: "https://abdulla.one/koi/",
   },
   {
     name: "thin section",
