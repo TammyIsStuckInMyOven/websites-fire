@@ -21,8 +21,9 @@
       <h1>Neko FPS</h1>
       <p>A tiny Windows overlay with a cat that reacts to your frame rate.</p>
       <div class="download">
-        <a href="./Neko-FPS-Windows-x64.zip" download>Download for Windows <span aria-hidden="true">↓</span></a>
-        <span>x64 · ZIP <span id="version"></span></span>
+        <a href="./Neko-FPS-Windows-x64.zip" download>Download x64 <span aria-hidden="true">↓</span></a>
+        <a class="arm-download" href="./Neko-FPS-Windows-arm64.zip" download>Windows on Arm</a>
+        <span>Portable ZIP <span id="version"></span></span>
       </div>
     </header>
     <section aria-label="Try the overlay">
@@ -41,21 +42,27 @@
     </section>
     <section class="instructions">
       <h2>Getting started</h2>
-      <p>Extract the ZIP and open <strong>Neko FPS.exe</strong>. Windows may request administrator access for frame capture. Look for the cat near the clock and right-click it to customise the overlay.</p>
-      <p>Try borderless fullscreen if the counter is hidden. For a game the app misses, turn off <strong>Games only</strong>.</p>
+      <p>Extract the ZIP and open <strong>Neko FPS.exe</strong>. It tries to read frame events with normal permissions first. If Windows blocks capture, choose Enable FPS to request access. Look for the cat near the clock and left-click it to customise the overlay.</p>
+      <p>It shows FPS, frame time and 1% low. Add a game's executable to save its own appearance and position. Try borderless fullscreen if the counter is hidden. Turn off <strong>Games only</strong> to track other foreground apps.</p>
       <dl>
+        <div><dt>Drag overlay once</dt><dd>Ctrl + Alt + F6</dd></div>
         <div><dt>Move to the next corner</dt><dd>Ctrl + Alt + F7</dd></div>
         <div><dt>Show or hide</dt><dd>Ctrl + Alt + F8</dd></div>
         <div><dt>Quit</dt><dd>Ctrl + Alt + F9</dd></div>
       </dl>
       <details>
-        <summary>Windows signing and ZIP checksum</summary>
-        <p>This release is self-signed. Windows may show an unknown publisher warning. Compare the SHA-256 of your ZIP with this value.</p>
+        <summary>Code signing policy</summary>
+        <p>Free code signing provided by SignPath.io, certificate by SignPath Foundation. The maintainer, <a href="https://github.com/TammyIsStuckInMyOven">TammyIsStuckInMyOven</a>, commits, reviews and approves releases. Only builds from the public source are eligible. SignPath Foundation approval is pending. Current builds use a self-signed certificate and Windows may show an unknown publisher warning.</p>
+        <p><a href="https://github.com/TammyIsStuckInMyOven/neko-fps/blob/main/SIGNPATH-APPLICATION.md">Application details</a> · <a href="https://github.com/TammyIsStuckInMyOven/neko-fps">Source and MIT license</a> · <a href="https://github.com/TammyIsStuckInMyOven/neko-fps#privacy">Privacy statement</a></p>
+      </details>
+      <details>
+        <summary>ZIP checksum</summary>
+        <p>Compare the SHA-256 of the x64 ZIP with this value.</p>
         <code id="hash">Loading checksum…</code>
       </details>
       <details>
         <summary>Updates and privacy</summary>
-        <p>Game names, frame rates and settings stay on your PC. The app checks this site on launch and once a day for signed updates. New versions take effect when you reopen the app. You can turn off <strong>Automatic updates</strong> in the tray menu.</p>
+        <p>Game names, frame rates and settings stay on your PC. The app checks this site on launch and once a day for verified updates. New versions take effect when you reopen the app. You can turn off <strong>Automatic updates</strong> in the tray menu. Update requests disclose your IP address and requested architecture to the hosting provider.</p>
         <p>Frame capture uses <a href="https://github.com/GameTechDev/PresentMon">PresentMon</a>.</p>
       </details>
     </section>
