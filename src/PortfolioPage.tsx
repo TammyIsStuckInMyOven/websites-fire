@@ -34,12 +34,7 @@ const PROJECTS: PortfolioProject[] = [
     label: "/koi",
     url: "https://abdulla.one/koi/",
   },
-  {
-    name: "thin section",
-    description: "Mitosis microscope game — spot the right stage of the cell cycle in onion root tips.",
-    label: "/thin",
-    url: "https://abdulla.one/thin/",
-  },
+
   {
     name: "GitHub",
     description: "Source code for these apps along with proxies, bots, and smaller tools.",
