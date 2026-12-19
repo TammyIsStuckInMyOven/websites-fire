@@ -34,7 +34,6 @@ const PROJECTS: PortfolioProject[] = [
     label: "/koi",
     url: "https://abdulla.one/koi/",
   },
-
   {
     name: "GitHub",
     description: "Source code for these apps along with proxies, bots, and smaller tools.",
