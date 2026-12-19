@@ -1,0 +1,59 @@
+﻿* { box-sizing: border-box }
+:root { color-scheme:dark; --bg:#09090b; --ink:#fafafa; --soft:#a1a1aa; --rule:#27272a }
+:root.light { color-scheme:light; --bg:#fff; --ink:#18181b; --soft:#52525b; --rule:#e4e4e7 }
+body { margin:0; color:var(--ink); background:var(--bg); font:15px/1.55 system-ui,sans-serif; -webkit-font-smoothing:antialiased }
+main { width:min(100% - 40px, 610px); margin:auto; padding:32px 0 72px }
+a, button, summary { cursor:pointer; color:inherit; text-underline-offset:4px }
+button { border:0; padding:0; background:none; font:inherit }
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible { outline:2px solid #84cbb2; outline-offset:4px }
+nav, .row, dl div { display:flex; align-items:center; justify-content:space-between }
+nav { color:var(--soft); font-size:13px; margin-bottom:42px }
+nav a { text-decoration:none }
+nav a:hover, button:hover, summary:hover { color:var(--ink); text-decoration:underline }
+#cat, #face, dd, code { font-family:Consolas, ui-monospace, monospace }
+#cat { color:var(--soft); height:28px; font-size:14px; text-decoration:none }
+#cat:hover { color:var(--ink) }
+h1 { font-size:clamp(32px,6vw,42px); line-height:1.12; letter-spacing:-.05em; font-weight:620; margin:6px 0 10px }
+p { margin:0; color:var(--soft) }
+.download { display:flex; align-items:center; flex-wrap:wrap; gap:12px 16px; margin:22px 0 30px; font-size:12px; color:var(--soft) }
+.download a { display:inline-flex; align-items:center; gap:14px; padding:10px 16px; color:var(--bg); background:var(--ink); text-decoration:none; font-size:14px; font-weight:600; border-radius:9px }
+.download a span { font-size:18px; line-height:1 }
+.download a:hover { opacity:.88 }
+.scene { position:relative; border-radius:14px; overflow:hidden; background:#18243e }
+canvas { display:block; width:100%; height:auto; image-rendering:pixelated }
+.badge { position:absolute; top:14px; right:14px; display:flex; gap:6px; align-items:center; background:#0d0f14d2; color:white; font:16px 'Segoe UI',system-ui,sans-serif; font-variant-numeric:tabular-nums; padding:5px 10px; border-radius:9px; box-shadow:inset 0 0 0 1px #ffffff17 }
+.badge b { min-width:3ch; text-align:right; font-weight:600 }
+.badge small { font-size:10px; font-weight:600; color:#bec4ce }
+#face { font-weight:600; text-align:center; min-width:7ch; font-size:15px; color:#b5e0b7; transition:color .3s }
+.row { gap:12px; font-size:14px; min-height:48px }
+.row > :first-child { color:var(--soft); font-size:13px; white-space:nowrap }
+.preview { border-bottom:1px solid var(--rule); padding:10px 0; margin-bottom:4px; gap:20px }
+input { flex:1; min-width:0; cursor:pointer; accent-color:var(--ink); margin:0; height:25px }
+#play { min-width:43px; text-align:right; font-size:13px }
+#modes, #colours { display:flex; align-items:center; gap:14px }
+#modes button { color:var(--soft); line-height:38px }
+#modes [aria-pressed=true] { color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:6px }
+#colours { gap:3px }
+#colours button { height:36px; width:28px; display:grid; place-items:center }
+#colours button::before { content:""; width:17px; height:17px; background:var(--swatch); border-radius:100%; box-shadow:inset 0 0 0 1px #09090b18 }
+#colours [aria-pressed=true]::before { outline:1px solid var(--ink); outline-offset:3px }
+.hint { font-size:12px; margin-top:6px }
+.instructions { border-top:1px solid var(--rule); margin-top:30px; padding-top:24px; font-size:14px }
+.instructions p { margin:12px 0 }
+h2 { margin:0; font-weight:600; font-size:17px; letter-spacing:-.02em }
+strong { color:var(--ink); font-weight:500 }
+dl { margin:22px 0 }
+dl div { margin:8px 0 }
+dd { font-size:13px; margin:0; color:var(--soft) }
+details { padding:12px 0; border-top:1px solid var(--rule) }
+code { overflow-wrap:anywhere; font-size:12px }
+@media (max-width:480px) {
+  main { padding-top:20px; width:calc(100% - 32px) }
+  nav { margin-bottom:28px }
+  .download { margin-bottom:22px }
+  .badge { right:8px; top:8px; transform:scale(.88); transform-origin:top right }
+  #colours { gap:0 }
+  #modes { gap:12px }
+  .row { flex-wrap:wrap; gap:8px }
+  .preview { flex-wrap:nowrap }
+}

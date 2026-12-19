@@ -11,6 +11,12 @@ type PortfolioProject = {
 
 const PROJECTS: PortfolioProject[] = [
   {
+    name: "neko fps",
+    description: "A Windows FPS counter with a tiny cat that reacts to your frame rate.",
+    label: "/neko",
+    url: "https://abdulla.one/neko/",
+  },
+  {
     name: "tunnels",
     description: "Find an indoor route across UCalgary, a study spot, or a room you can book.",
     label: "/tunnels",

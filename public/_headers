@@ -1,0 +1,7 @@
+/neko/latest.json
+  Cache-Control: no-store
+
+/neko/Neko-FPS-Windows-x64.zip
+  Content-Disposition: attachment; filename="Neko-FPS-Windows-x64.zip"
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
